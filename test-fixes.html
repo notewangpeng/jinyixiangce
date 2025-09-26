@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修复验证测试页面</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+        
+        .title {
+            color: #00ffff;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .fix-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .fix-title {
+            color: #00ffff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status.fixed {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        .status.added {
+            background: #00ffff;
+            color: #000;
+        }
+        
+        .description {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+        }
+        
+        .changes {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .test-btn {
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            border-radius: 8px;
+            color: #00ffff;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .instructions {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .instructions h3 {
+            color: #00ffff;
+            margin-bottom: 1rem;
+        }
+        
+        .step {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🔧 问题修复验证</h1>
+        
+        <div class="fix-item">
+            <div class="fix-title">
+                🔗 问题1: 导航黑屏问题
+                <span class="status fixed">已修复</span>
+            </div>
+            <div class="description">
+                <strong>问题描述:</strong> 点击首页或返回按钮时会出现黑屏，这是因为使用了普通的 &lt;a&gt; 标签而不是 React Router 的 Link 组件。
+            </div>
+            <div class="description">
+                <strong>修复方案:</strong> 将所有导航链接替换为 React Router 的 Link 组件，避免页面刷新。
+            </div>
+            <div class="changes">
+// 修复前
+&lt;a href="/admin" className="create-button glow-hover"&gt;
+  创建第一个相册
+&lt;/a&gt;
+
+// 修复后  
+&lt;Link to="/admin" className="create-button glow-hover"&gt;
+  创建第一个相册
+&lt;/Link&gt;
+            </div>
+        </div>
+
+        <div class="fix-item">
+            <div class="fix-title">
+                🖼️ 问题2: 缺少全屏模式
+                <span class="status added">已添加</span>
+            </div>
+            <div class="description">
+                <strong>需求描述:</strong> 需要默认全屏模式展示图片，并支持ESC键退出到缩略图视图。
+            </div>
+            <div class="description">
+                <strong>实现方案:</strong> 
+                <br>• 默认开启全屏模式 (viewerOpen = true)
+                <br>• 添加缩略图网格视图 (showThumbnailView)
+                <br>• ESC键退出全屏后显示缩略图网格
+                <br>• Enter键或点击图片重新进入全屏
+            </div>
+            <div class="changes">
+// 新增状态管理
+const [viewerOpen, setViewerOpen] = useState(true); // 默认全屏
+const [showThumbnailView, setShowThumbnailView] = useState(false);
+
+// ESC键行为
+case 'Escape':
+  if (viewerOpen) {
+    setViewerOpen(false);
+    setShowThumbnailView(true);  // 显示缩略图视图
+  } else {
+    navigate('/');
+  }
+  break;
+            </div>
+        </div>
+
+        <div class="fix-item">
+            <div class="fix-title">
+                🎨 问题3: 缩略图网格视图
+                <span class="status added">已添加</span>
+            </div>
+            <div class="description">
+                <strong>新功能:</strong> 添加了美观的缩略图网格视图，用户可以在全屏模式和网格模式之间切换。
+            </div>
+            <div class="description">
+                <strong>特性:</strong>
+                <br>• 响应式网格布局
+                <br>• 悬停放大效果
+                <br>• 当前选中图片高亮
+                <br>• 图片编号和标题显示
+                <br>• 科幻风格设计
+            </div>
+            <div class="changes">
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-item:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.2);
+}
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 测试说明</h3>
+            <div class="step">1. 启动后端服务: <code>cd backend && npm start</code></div>
+            <div class="step">2. 升级 Node.js 到 18+ 版本</div>
+            <div class="step">3. 启动前端服务: <code>cd frontend && npm run dev</code></div>
+            <div class="step">4. 访问 http://localhost:3000 测试修复效果</div>
+            
+            <h3 style="margin-top: 1.5rem;">📋 预期行为</h3>
+            <div class="step">✅ 导航链接不再黑屏，可以正常切换页面</div>
+            <div class="step">✅ 进入相册默认显示全屏图片查看器</div>
+            <div class="step">✅ 按ESC键退出全屏，显示缩略图网格</div>
+            <div class="step">✅ 点击缩略图或按Enter重新进入全屏</div>
+            <div class="step">✅ 缩略图网格具有科幻风格和流畅动画</div>
+        </div>
+
+        <button class="test-btn" onclick="testBackend()">🧪 测试后端连接</button>
+        
+        <div id="test-result" style="margin-top: 1rem; padding: 1rem; background: #111; border-radius: 8px; display: none;">
+            <!-- 测试结果将显示在这里 -->
+        </div>
+    </div>
+
+    <script>
+        async function testBackend() {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '正在测试后端连接...';
+
+            try {
+                // 测试健康检查
+                const healthResponse = await fetch('http://localhost:3001/health');
+                const healthData = await healthResponse.json();
+
+                // 测试相册API
+                const groupsResponse = await fetch('http://localhost:3001/api/groups');
+                const groupsData = await groupsResponse.json();
+
+                const result = `
+<h4 style="color: #00ff00;">✅ 后端连接成功!</h4>
+<p><strong>健康检查:</strong> ${healthData.status}</p>
+<p><strong>相册数量:</strong> ${groupsData.data ? groupsData.data.length : 0}</p>
+<p><strong>服务器运行时间:</strong> ${Math.round(healthData.uptime)}秒</p>
+<p style="color: #00ffff; margin-top: 1rem;">
+🚀 后端服务正常运行，可以开始测试前端修复效果!
+</p>
+                `;
+                resultDiv.innerHTML = result;
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+<h4 style="color: #ff6464;">❌ 后端连接失败</h4>
+<p>错误信息: ${error.message}</p>
+<p style="color: #ffff00;">
+请确保后端服务正在运行:<br>
+<code>cd backend && npm start</code>
+</p>
+                `;
+            }
+        }
+
+        // 页面加载时自动测试
+        window.onload = function() {
+            setTimeout(testBackend, 1000);
+        };
+    </script>
+</body>
+</html>

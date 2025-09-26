@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  jinyi-photo-gallery:
+    image: jinyi-photo-gallery-final
+    container_name: jinyi-photo-gallery
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - ADMIN_PASSWORD=请设置您的安全密码
+      - HOMEPAGE_PASSWORD=请设置您的首页访问密码
+    restart: unless-stopped

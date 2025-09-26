@@ -1,0 +1,2818 @@
+.admin-page {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 80px;
+  background-image: url('/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #e2e8f0;
+  position: relative;
+}
+
+.admin-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+.admin-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 主要内容区域 - 优化布局，减少间距 */
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 200px);
+  gap: 0.5rem; /* 进一步减少间距，给照片更多空间 */
+}
+
+/* 水平相册列表容器 - 参考首页样式 */
+.album-horizontal-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* 顶部返回首页区域 - 与首页统计窗口样式一致 */
+.admin-top-header {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.25rem 0.75rem;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-top-header:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: rgba(0, 255, 255, 0.4);
+  transform: translateX(-50%) scale(1.02);
+  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.2);
+}
+
+.admin-header-content {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.admin-header-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #00ffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.admin-header-item:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.back-home-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #00ffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.back-home-header:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* 新增相册按钮样式 - 与返回首页按钮相同 */
+.create-album-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #00ffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.create-album-btn:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* 相册选择区域 - 参考首页相册列表样式 */
+.album-selection-area {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem;
+  flex-shrink: 0;
+  padding-top: 0;
+  margin-top: -40px;
+  margin-bottom: 0.5rem;
+  height: 120px; /* 固定高度，与首页一致 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 999;
+}
+
+.albums-loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* 相册水平列表 - 紧凑模式 */
+.album-horizontal-list.compact {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: auto;
+}
+
+/* 展开控制按钮 - 内联样式 */
+.expand-controls-inline {
+  display: flex;
+  justify-content: center;
+  margin-top: -1.5rem;
+  padding-top: 0;
+  border-top: none;
+  position: relative;
+  z-index: 100;
+}
+
+.expand-btn-inline {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+  text-decoration: none;
+}
+
+.expand-btn-inline:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.expand-btn-inline.expanded {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+}
+
+.expand-btn-inline .rotate {
+  transform: rotate(90deg);
+}
+
+/* 相册导航容器 - 参考首页样式 */
+.album-navigation-container {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem;
+  border-top: none;
+  z-index: 100;
+  flex: 1;
+  justify-content: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* 导航按钮 - 小尺寸 */
+.nav-btn-small {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 101;
+}
+
+.nav-btn-small:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+/* 相册列表容器 - 小尺寸 */
+.album-list-container-small {
+  flex: 1;
+  overflow: visible;
+  position: relative;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  align-items: center;
+  max-width: calc(100% - 80px);
+  min-width: 0;
+}
+
+/* 相册列表 - 小尺寸 */
+.album-list-small {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: max-content;
+  height: 100px;
+  scroll-behavior: smooth;
+  will-change: scroll-position;
+  transition: scroll-left 0.1s ease-out;
+  align-items: center;
+  max-width: 100%;
+}
+
+.album-list-small::-webkit-scrollbar {
+  display: none;
+}
+
+/* 相册项 - 小尺寸 */
+.album-item-small {
+  flex: 0 0 70px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transform: scale(0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(51, 51, 51, 0.7);
+  will-change: transform;
+  position: relative;
+  z-index: 1;
+}
+
+.album-item-small:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.4);
+  transform: scale(1.0);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+  z-index: 2;
+}
+
+.album-item-small.selected {
+  background: rgba(0, 255, 255, 0.15);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: scale(1.05);
+  box-shadow: 
+    0 4px 15px rgba(0, 255, 255, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2);
+  z-index: 3;
+  margin: 0 0.15rem;
+  position: relative;
+}
+
+/* 相册缩略图 - 小尺寸 */
+.album-thumbnail-small {
+  width: 50px;
+  height: 35px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.2rem;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background-color: #333;
+}
+
+.thumbnail-img-small {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  background-color: #333;
+}
+
+.no-thumbnail-small {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* 相册信息 - 小尺寸 */
+.album-info-small {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album-name-small {
+  margin: 0 0 0.125rem 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  max-width: 100%;
+}
+
+.album-count-small {
+  margin: 0;
+  font-size: 0.6rem;
+  color: #00ffff;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+/* 预览标题区域 */
+.preview-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title-with-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.title-with-actions h4 {
+  margin: 0;
+}
+
+/* 相册操作按钮 - 内联样式 */
+.album-actions-inline {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* 相册操作按钮颜色 */
+.album-actions-inline .add-photos-button.view-btn {
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.3));
+  border-color: rgba(34, 197, 94, 0.7);
+  color: #10b981;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-inline .add-photos-button.view-btn:hover {
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.4));
+  border-color: rgba(34, 197, 94, 0.9);
+  color: #059669;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-actions-inline .add-photos-button.edit-btn {
+  background: linear-gradient(45deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.3));
+  border-color: rgba(234, 179, 8, 0.7);
+  color: #f59e0b;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-inline .add-photos-button.edit-btn:hover {
+  background: linear-gradient(45deg, rgba(234, 179, 8, 0.3), rgba(234, 179, 8, 0.4));
+  border-color: rgba(234, 179, 8, 0.9);
+  color: #d97706;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-actions-inline .add-photos-button.delete-btn {
+  background: linear-gradient(45deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.3));
+  border-color: rgba(239, 68, 68, 0.7);
+  color: #dc2626;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-inline .add-photos-button.delete-btn:hover {
+  background: linear-gradient(45deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.4));
+  border-color: rgba(239, 68, 68, 0.9);
+  color: #b91c1c;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.album-action-btn:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+/* 空状态样式 */
+.album-list-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.empty-content {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.empty-icon {
+  color: rgba(0, 255, 255, 0.4);
+  margin-bottom: 1rem;
+}
+
+.empty-content h3 {
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.empty-content p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.create-album-button {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.create-album-button:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  border-color: rgba(0, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+/* 相册导航容器 */
+.album-navigation-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* 大尺寸导航按钮 */
+.nav-button-large {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.nav-button-large:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* 相册列表容器 - 紧凑版本 */
+.album-list-container.compact {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  transition: all 0.3s ease;
+}
+
+.album-list.compact {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.25rem 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: all 0.3s ease;
+}
+
+.album-list.compact::-webkit-scrollbar {
+  display: none;
+}
+
+/* 相册卡片 - 紧凑版本 */
+.album-card.compact {
+  flex: 0 0 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.album-card.compact:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.album-card.compact.selected {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.album-thumbnail.compact {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.25rem;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.album-card.compact:hover .thumbnail-img {
+  transform: scale(1.05);
+}
+
+.album-info.compact {
+  text-align: center;
+  min-width: 0;
+}
+
+.album-info.compact .album-name {
+  margin: 0 0 0.125rem 0;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.1;
+  max-width: 50px;
+}
+
+.album-info.compact .album-count {
+  margin: 0;
+  color: #00ffff;
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+/* 操作控制 - 紧凑版本 */
+.album-controls.compact {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.album-controls.compact .album-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.album-controls.compact .action-btn {
+  background: linear-gradient(135deg, rgba(64, 150, 255, 0.2), rgba(100, 200, 255, 0.15));
+  border: 1px solid rgba(64, 150, 255, 0.5);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 32px;
+  height: 32px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(64, 150, 255, 0.25);
+  font-weight: 600;
+}
+
+/* 确保compact action-btn中的SVG图标完全居中 */
+.album-controls.compact .action-btn svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.album-controls.compact .view-btn {
+  color: #ffffff;
+  border-color: rgba(0, 220, 160, 0.6);
+  background: linear-gradient(135deg, rgba(0, 220, 160, 0.25), rgba(50, 255, 200, 0.15));
+  box-shadow: 0 2px 12px rgba(0, 220, 160, 0.3);
+}
+
+.album-controls.compact .view-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 220, 160, 0.4), rgba(50, 255, 200, 0.25));
+  border-color: rgba(0, 220, 160, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 220, 160, 0.6), 0 4px 15px rgba(0, 220, 160, 0.3);
+  transform: translateY(-2px) scale(1.08);
+}
+
+.album-controls.compact .edit-btn {
+  color: #ffffff;
+  border-color: rgba(255, 180, 0, 0.6);
+  background: linear-gradient(135deg, rgba(255, 180, 0, 0.25), rgba(255, 200, 50, 0.15));
+  box-shadow: 0 2px 12px rgba(255, 180, 0, 0.3);
+}
+
+.album-controls.compact .edit-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 180, 0, 0.4), rgba(255, 200, 50, 0.25));
+  border-color: rgba(255, 180, 0, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 180, 0, 0.6), 0 4px 15px rgba(255, 180, 0, 0.3);
+  transform: translateY(-2px) scale(1.08);
+}
+
+.album-controls.compact .delete-btn {
+  color: #ffffff;
+  border-color: rgba(255, 80, 100, 0.6);
+  background: linear-gradient(135deg, rgba(255, 80, 100, 0.25), rgba(255, 120, 130, 0.15));
+  box-shadow: 0 2px 12px rgba(255, 80, 100, 0.3);
+}
+
+.album-controls.compact .delete-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 80, 100, 0.4), rgba(255, 120, 130, 0.25));
+  border-color: rgba(255, 80, 100, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 80, 100, 0.6), 0 4px 15px rgba(255, 80, 100, 0.3);
+  transform: translateY(-2px) scale(1.08);
+}
+
+.album-controls.compact .create-btn {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(0, 255, 255, 0.25));
+  border: 1px solid rgba(0, 255, 255, 0.6);
+  border-radius: 6px;
+  padding: 0.4rem;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 255, 255, 0.2);
+}
+
+.album-controls.compact .create-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.4));
+  border-color: rgba(0, 255, 255, 0.9);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.4);
+}
+
+/* 展开控制 - 紧凑版本 */
+.expand-controls.compact {
+  text-align: center;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.expand-controls.compact .expand-btn {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.expand-controls.compact .expand-btn:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.expand-controls.compact .expand-btn.expanded {
+  background: rgba(0, 255, 255, 0.15);
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+/* 图标旋转动画 */
+.expand-controls.compact .expand-btn .rotate {
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+/* 展开状态的动画效果 */
+@keyframes expandPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 255, 0);
+  }
+}
+
+.expand-controls.compact .expand-btn.expanded:hover {
+  animation: expandPulse 1.5s infinite;
+}
+
+/* 空状态 */
+.album-list-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-content {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.empty-icon {
+  color: rgba(0, 255, 255, 0.4);
+  margin-bottom: 1rem;
+}
+
+.empty-content h3 {
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.3rem;
+}
+
+.empty-content p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.create-album-button {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.create-album-button:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  border-color: rgba(0, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+/* 水平相册列表标题 */
+.album-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.album-section-title {
+  color: #00ffff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.toggle-view-button {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.toggle-view-button:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+}
+
+/* 水平滚动区域 */
+.horizontal-scroll-area {
+  position: relative;
+  overflow: hidden;
+}
+
+.horizontal-albums-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 255, 0.3) transparent;
+}
+
+.horizontal-albums-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.horizontal-albums-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.horizontal-albums-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.horizontal-albums-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 255, 0.5);
+}
+
+/* 水平相册项 */
+.horizontal-album-item {
+  flex: 0 0 250px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.horizontal-album-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.horizontal-album-item.selected {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.horizontal-album-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.horizontal-album-thumbnail {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.horizontal-thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.horizontal-no-thumbnail {
+  color: rgba(0, 255, 255, 0.6);
+}
+
+.horizontal-album-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.horizontal-album-name {
+  margin: 0 0 0.25rem 0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.horizontal-album-count {
+  margin: 0 0 0.25rem 0;
+  color: #00ffff;
+  font-size: 0.85rem;
+}
+
+.horizontal-album-desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.horizontal-album-actions {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.horizontal-album-item:hover .horizontal-album-actions {
+  opacity: 1;
+}
+
+/* 导航按钮 */
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.nav-button:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.nav-button.prev {
+  left: -20px;
+}
+
+.nav-button.next {
+  right: -20px;
+}
+
+/* 全部显示模式 */
+.album-expanded-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 1000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.album-expanded-view {
+  width: 100%;
+  max-width: 90vw;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.99);
+  backdrop-filter: blur(25px);
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  z-index: 1000002;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.all-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+/* 展开状态的相册卡片 */
+.album-card-expanded {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 140px;
+  position: relative;
+}
+
+.album-card-expanded:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+}
+
+.album-card-expanded.selected {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.album-thumbnail-expanded {
+  width: 100%;
+  height: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.album-thumbnail-expanded img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.album-card-expanded:hover .album-thumbnail-expanded img {
+  transform: scale(1.05);
+}
+
+.album-thumbnail-expanded .no-thumbnail {
+  color: rgba(0, 255, 255, 0.6);
+}
+
+.album-info-expanded {
+  flex: 1;
+  text-align: center;
+}
+
+.album-info-expanded .album-name {
+  margin: 0 0 0.25rem 0;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.album-info-expanded .album-count {
+  margin: 0 0 0.25rem 0;
+  color: #00ffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.album-info-expanded .album-desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-actions-expanded {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.album-actions-expanded .action-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 确保action-btn中的SVG图标完全居中 */
+.album-actions-expanded .action-btn svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* 通用action-btn SVG居中样式 */
+.action-btn svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* 相册序号样式 */
+.album-number {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: linear-gradient(45deg, #00ffff, #0080ff);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.album-card-expanded:hover .album-number {
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 相册卡片拖拽样式 */
+.album-card-expanded {
+  cursor: grab;
+  transition: all 0.3s ease;
+}
+
+.album-card-expanded:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.album-card-expanded:active {
+  cursor: grabbing;
+}
+
+/* 拖拽状态样式 */
+.album-card-expanded.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg) scale(1.05);
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.album-card-expanded.dragging .album-number {
+  transform: scale(1.2);
+  background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+  color: #fff;
+}
+
+/* 展开弹窗中的按钮颜色 */
+.album-actions-expanded .action-btn.view-btn {
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.3));
+  border-color: rgba(34, 197, 94, 0.7);
+  color: #10b981;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-expanded .action-btn.view-btn:hover {
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.4));
+  border-color: rgba(34, 197, 94, 0.9);
+  color: #059669;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-actions-expanded .action-btn.edit-btn {
+  background: linear-gradient(45deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.3));
+  border-color: rgba(234, 179, 8, 0.7);
+  color: #f59e0b;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-expanded .action-btn.edit-btn:hover {
+  background: linear-gradient(45deg, rgba(234, 179, 8, 0.3), rgba(234, 179, 8, 0.4));
+  border-color: rgba(234, 179, 8, 0.9);
+  color: #d97706;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-actions-expanded .action-btn.delete-btn {
+  background: linear-gradient(45deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.3));
+  border-color: rgba(239, 68, 68, 0.7);
+  color: #dc2626;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.album-actions-expanded .action-btn.delete-btn:hover {
+  background: linear-gradient(45deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.4));
+  border-color: rgba(239, 68, 68, 0.9);
+  color: #b91c1c;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+  transform: translateY(-1px);
+}
+
+.add-album-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 200px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 2px dashed rgba(0, 255, 255, 0.3);
+  border-radius: 12px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-direction: column;
+}
+
+.add-album-button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* 操作按钮 */
+.action-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  font-size: 0.8rem;
+}
+
+.view-button {
+  color: #00ffff;
+}
+
+.view-button:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+.edit-button {
+  color: #ffaa00;
+}
+
+.edit-button:hover {
+  background: rgba(255, 170, 0, 0.2);
+  border-color: rgba(255, 170, 0, 0.5);
+}
+
+.delete-button {
+  color: #ff6464;
+}
+
+.delete-button:hover {
+  background: rgba(255, 100, 100, 0.2);
+  border-color: rgba(255, 100, 100, 0.5);
+}
+
+/* 主要内容区域 */
+.main-content-area {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  flex: 1; /* 占用剩余空间 */
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.album-management {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 500px;
+}
+
+/* 无选中相册状态 */
+.no-album-selected {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  min-height: 100vh;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.no-album-icon {
+  opacity: 0.5;
+  color: #00ffff;
+}
+
+.no-album-selected h3 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.no-album-selected p {
+  margin: 0;
+  max-width: 400px;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+.create-album-cta {
+  padding: 1rem 2rem;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #00ffff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.create-album-cta:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  border-color: rgba(0, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+/* 发光效果 */
+.glow-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* 照片预览区域 */
+.photos-preview-section {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+  min-height: 300px;
+  position: relative;
+  z-index: 1;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.preview-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.preview-header h4 {
+  margin: 0;
+  color: #00ffff;
+  font-size: 1.1rem;
+}
+
+.drag-hint {
+  margin: 0.25rem 0 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}
+
+.add-photos-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  border-radius: 12px;
+  color: #00ffff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  white-space: nowrap;
+}
+
+.add-photos-button:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  transform: translateY(-1px);
+}
+
+/* 确保按钮内的SVG图标和文字完全居中 */
+.add-photos-button svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.add-photos-button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.add-photos-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 上传动画 */
+.upload-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-top: 2px solid #00ffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 照片网格 */
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.photo-grid-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.photo-grid-item:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+/* 拖拽状态 */
+.photo-grid-item.sortable {
+  cursor: grab;
+}
+
+.photo-grid-item.dragging {
+  z-index: 1000;
+  cursor: grabbing;
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+}
+
+/* 保存蒙版 */
+.saving-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  border-radius: 10px;
+}
+
+.grid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-grid-item:hover .grid-photo {
+  transform: scale(1.1);
+}
+
+.photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(0, 0, 0, 0) 0%, 
+    rgba(0, 0, 0, 0.2) 50%, 
+    rgba(0, 0, 0, 0.6) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.photo-number {
+  align-self: flex-start;
+  background: rgba(0, 255, 255, 0.9);
+  color: #000000;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0, 255, 255, 0.3);
+  /* 常显示，不再需要悬停 */
+  opacity: 1;
+}
+
+.photo-title {
+  align-self: flex-end;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* 只有标题在悬停时显示 */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 悬停时显示标题 */
+.photo-grid-item:hover .photo-title {
+  opacity: 1;
+}
+
+.photos-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.no-photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  gap: 1rem;
+}
+
+.no-photos-icon {
+  color: rgba(0, 255, 255, 0.4);
+}
+
+.no-photos p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* 上传区域 */
+.upload-section {
+  margin-top: 1rem;
+}
+
+.selected-group-info {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.selected-group-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: #00ffff;
+  font-size: 1.3rem;
+}
+
+.selected-group-info p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 拖拽上传区域 */
+.drop-zone {
+  border: 2px dashed rgba(0, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-zone:hover {
+  border-color: rgba(0, 255, 255, 0.6);
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.drop-zone.drag-over {
+  border-color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.drop-zone.uploading {
+  cursor: not-allowed;
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.upload-icon {
+  color: #00ffff;
+  opacity: 0.7;
+}
+
+.drop-zone h4 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.drop-zone p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+/* 上传进度 */
+.upload-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #00ffff var(--progress, 0%),
+    rgba(0, 255, 255, 0.2) var(--progress, 0%)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-circle::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #000000;
+}
+
+.progress-bar {
+  position: relative;
+  z-index: 1;
+  color: #00ffff;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* 无选中相册状态 */
+.no-group-selected {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.no-group-icon {
+  opacity: 0.5;
+  color: #00ffff;
+}
+
+.no-group-selected h3 {
+  color: #ffffff;
+  margin: 0;
+}
+
+.no-group-selected p {
+  margin: 0;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.create-group-cta {
+  padding: 1rem 2rem;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+  border: 1px solid rgba(0, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #00ffff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.create-group-cta:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  transform: translateY(-2px);
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.98);
+  background-image: url('/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.modal-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 0;
+}
+
+.modal-overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+.modal-content {
+  background: rgba(0, 0, 0, 0.99);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  backdrop-filter: blur(25px);
+  animation: slideInScale 0.3s ease-out;
+  position: relative;
+  z-index: 1000000;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #00ffff;
+  font-size: 1.3rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: rgba(0, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.button-secondary,
+.button-primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid;
+}
+
+.button-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.button-primary {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+  border-color: rgba(0, 255, 255, 0.5);
+  color: #00ffff;
+}
+
+.button-primary:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.3), rgba(0, 255, 255, 0.4));
+  border-color: rgba(0, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+/* 结果提示 */
+.result-toast {
+  position: fixed;
+  top: 100px;
+  right: 2rem;
+  max-width: 400px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  z-index: 1000002;
+  backdrop-filter: blur(10px);
+  border: 1px solid;
+}
+
+.result-toast.success {
+  border-color: rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+}
+
+.result-toast.error {
+  border-color: rgba(255, 100, 100, 0.5);
+  box-shadow: 0 0 20px rgba(255, 100, 100, 0.2);
+}
+
+.toast-content {
+  flex: 1;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+}
+
+.result-toast.success .toast-icon {
+  color: #00ff00;
+}
+
+.result-toast.error .toast-icon {
+  color: #ff6464;
+}
+
+.toast-message {
+  flex: 1;
+}
+
+.toast-title {
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.toast-details {
+  margin-top: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+}
+
+.toast-details p {
+  margin: 0 0 0.25rem 0;
+}
+
+.toast-details ul {
+  margin: 0;
+  padding-left: 1rem;
+  list-style-type: disc;
+}
+
+.toast-details li {
+  margin-bottom: 0.25rem;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 相册操作按钮 - 位于相册列表上方并居中 */
+.album-actions-above {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+.album-actions-centered {
+  display: flex;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.album-actions-centered .action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-decoration: none;
+  min-width: 80px;
+  justify-content: center;
+}
+
+/* 确保centered action-btn中的SVG图标完全居中 */
+.album-actions-centered .action-btn svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.album-actions-centered .view-btn {
+  background: linear-gradient(135deg, rgba(0, 220, 160, 0.25), rgba(50, 255, 200, 0.15));
+  border-color: rgba(0, 220, 160, 0.6);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 220, 160, 0.3);
+}
+
+.album-actions-centered .view-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 220, 160, 0.4), rgba(50, 255, 200, 0.25));
+  border-color: rgba(0, 220, 160, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 220, 160, 0.6), 0 4px 15px rgba(0, 220, 160, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.album-actions-centered .edit-btn {
+  background: linear-gradient(135deg, rgba(255, 180, 0, 0.25), rgba(255, 200, 50, 0.15));
+  border-color: rgba(255, 180, 0, 0.6);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(255, 180, 0, 0.3);
+}
+
+.album-actions-centered .edit-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 180, 0, 0.4), rgba(255, 200, 50, 0.25));
+  border-color: rgba(255, 180, 0, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 180, 0, 0.6), 0 4px 15px rgba(255, 180, 0, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.album-actions-centered .delete-btn {
+  background: linear-gradient(135deg, rgba(255, 80, 100, 0.25), rgba(255, 120, 130, 0.15));
+  border-color: rgba(255, 80, 100, 0.6);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(255, 80, 100, 0.3);
+}
+
+.album-actions-centered .delete-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 80, 100, 0.4), rgba(255, 120, 130, 0.25));
+  border-color: rgba(255, 80, 100, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 80, 100, 0.6), 0 4px 15px rgba(255, 80, 100, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.album-actions-centered .create-btn {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.25), rgba(0, 255, 255, 0.15));
+  border-color: rgba(0, 255, 255, 0.6);
+  color: #00ffff;
+  box-shadow: 0 2px 12px rgba(0, 255, 255, 0.3);
+}
+
+.album-actions-centered .create-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.4), rgba(0, 255, 255, 0.25));
+  border-color: rgba(0, 255, 255, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6), 0 4px 15px rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .admin-content {
+    gap: 1.5rem;
+  }
+  
+  .album-horizontal-container,
+  .main-management-area {
+    padding: 1rem;
+  }
+  
+  .horizontal-album-item {
+    flex: 0 0 250px;
+  }
+  
+  .all-albums-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page {
+    padding-top: 60px;
+  }
+  
+  .admin-content {
+    gap: 1rem;
+  }
+  
+  .album-horizontal-container,
+  .main-management-area {
+    padding: 1rem;
+  }
+  
+  .album-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .horizontal-album-item {
+    flex: 0 0 180px;
+  }
+  
+  .horizontal-album-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .horizontal-album-thumbnail {
+    width: 80px;
+    height: 80px;
+    align-self: center;
+  }
+  
+  .album-expanded-overlay {
+    padding: 10px;
+  }
+  
+  .album-expanded-view {
+    max-height: 70vh;
+    max-width: 95vw;
+    padding: 0.5rem;
+  }
+  
+  .all-albums-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem 0;
+  }
+  
+  .album-card-expanded {
+    padding: 0.5rem;
+    min-height: 100px;
+  }
+  
+  .album-thumbnail-expanded {
+    height: 60px;
+  }
+  
+  .album-thumbnail-expanded img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  
+  .album-info-expanded .album-name {
+    font-size: 0.8rem;
+  }
+  
+  .album-info-expanded .album-count {
+    font-size: 0.7rem;
+  }
+  
+  .album-info-expanded .album-desc {
+    font-size: 0.65rem;
+  }
+  
+  .nav-button {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .nav-button.prev {
+    left: -17px;
+  }
+  
+  .nav-button.next {
+    right: -17px;
+  }
+  
+  .drop-zone {
+    padding: 2rem 1rem;
+    min-height: 300px;
+  }
+  
+  .result-toast {
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+  }
+  
+  .modal-content {
+    padding: 1.5rem;
+  }
+  
+  .album-actions-centered {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .album-actions-centered .action-btn {
+    min-width: 70px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .album-actions-centered .action-btn span {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .album-horizontal-container,
+  .main-management-area {
+    padding: 0.75rem;
+  }
+  
+  .horizontal-album-item {
+    flex: 0 0 150px;
+  }
+  
+  .horizontal-album-content {
+    padding: 0.5rem;
+  }
+  
+  .horizontal-album-thumbnail {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .album-expanded-overlay {
+    padding: 5px;
+  }
+  
+  .album-expanded-view {
+    max-height: 65vh;
+    max-width: 98vw;
+    padding: 0.4rem;
+  }
+  
+  .all-albums-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    margin-top: 0.2rem;
+    padding: 0.2rem 0;
+  }
+  
+  .album-card-expanded {
+    padding: 0.4rem;
+    min-height: 80px;
+  }
+  
+  .album-thumbnail-expanded {
+    height: 50px;
+  }
+  
+  .album-thumbnail-expanded img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  
+  .album-info-expanded .album-name {
+    font-size: 0.75rem;
+  }
+  
+  .album-info-expanded .album-count {
+    font-size: 0.65rem;
+  }
+  
+  .album-info-expanded .album-desc {
+    font-size: 0.6rem;
+  }
+  
+  .nav-button {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  
+  .nav-button.prev {
+    left: -15px;
+  }
+  
+  .nav-button.next {
+    right: -15px;
+  }
+  
+  .drop-zone {
+    padding: 1.5rem 0.5rem;
+  }
+  
+  .drop-zone h4 {
+    font-size: 1.2rem;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .progress-circle {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .album-actions-above {
+    margin-bottom: 0.75rem;
+  }
+  
+  .album-actions-centered {
+    padding: 0.5rem 1rem;
+  }
+  
+  .album-actions-centered .action-btn {
+    min-width: 60px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  
+  .album-actions-centered .action-btn span {
+    display: none;
+  }
+  
+  .album-actions-centered .action-btn svg {
+    margin: 0;
+  }
+}
+
+/* 照片选择模式样式 */
+.selection-actions,
+.normal-actions {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.selection-mode-btn,
+.selection-btn,
+.delete-selected-btn,
+.cancel-selection-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 6px;
+  background: rgba(0, 255, 255, 0.1);
+  color: #00ffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.selection-mode-btn:hover,
+.selection-btn:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.delete-selected-btn {
+  background: rgba(255, 0, 0, 0.1);
+  border-color: rgba(255, 0, 0, 0.3);
+  color: #ff4444;
+}
+
+.delete-selected-btn:hover:not(:disabled) {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: rgba(255, 0, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+.delete-selected-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-selection-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.cancel-selection-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+/* 照片选择状态样式 */
+.photo-grid-item.selected {
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.photo-selection-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0.5rem;
+  z-index: 2;
+}
+
+.selection-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #00ffff;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.selection-checkbox .checkmark {
+  color: #00ffff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.photo-grid-item.selected .selection-checkbox {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: #00ffff;
+}
+
+
+/* 选择模式下的照片网格调整 */
+.photos-grid.selection-mode .photo-grid-item {
+  cursor: pointer;
+}
+
+.photos-grid.selection-mode .photo-grid-item:hover {
+  border-color: rgba(0, 255, 255, 0.5);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .selection-actions,
+  .normal-actions {
+    gap: 0.3rem;
+  }
+  
+  .selection-mode-btn,
+  .selection-btn,
+  .delete-selected-btn,
+  .cancel-selection-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .delete-selected-btn span {
+    display: none;
+  }
+  
+  .delete-selected-btn::after {
+    content: "删除";
+  }
+}
+
+/* 删除确认弹窗样式 */
+.delete-confirm-modal {
+  background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(50, 50, 50, 0.95));
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 1000003;
+}
+
+.delete-confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.delete-confirm-icon {
+  color: #ff4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 68, 68, 0.3);
+}
+
+.delete-confirm-header h3 {
+  color: #ff4444;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.delete-confirm-body {
+  margin-bottom: 2rem;
+}
+
+.delete-confirm-body p {
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 1rem 0;
+}
+
+.delete-confirm-body strong {
+  color: #ff4444;
+  font-weight: 600;
+}
+
+.delete-warning {
+  color: #ffaa44 !important;
+  font-weight: 500;
+  background: rgba(255, 170, 68, 0.1);
+  padding: 0.75rem;
+  border-radius: 8px;
+  border-left: 4px solid #ffaa44;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.cancel-btn {
+  background: rgba(100, 100, 100, 0.2);
+  border: 1px solid rgba(150, 150, 150, 0.3);
+  color: #e2e8f0;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: rgba(100, 100, 100, 0.3);
+  border-color: rgba(150, 150, 150, 0.5);
+  transform: translateY(-1px);
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #ff4444, #cc3333);
+  border: 1px solid #ff6666;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+}
+
+.confirm-btn:hover {
+  background: linear-gradient(135deg, #ff3333, #bb2222);
+  border-color: #ff5555;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 68, 68, 0.4);
+}
+
+.confirm-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}

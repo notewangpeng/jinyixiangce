@@ -1,0 +1,654 @@
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 动态背景 */
+.dynamic-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: all 0.8s ease;
+  z-index: -2;
+}
+
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+/* 主要内容区域 */
+.home-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* 顶部统计信息栏 - 缩小版本 */
+.home-stats-header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.5rem 1.5rem;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  border-top: none;
+  z-index: 100;
+  min-width: 200px;
+  max-width: 300px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.home-stats-header:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 255, 255, 0.3);
+  transform: translateX(-50%) translateY(2px);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.home-stats-header .stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+}
+
+.home-stats-header .stat-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.home-stats-header .stat-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 中央内容区域 - 简化版 */
+.home-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 3rem; /* 减少顶部空间 */
+  padding-bottom: 6rem; /* 为底部导航留出空间 */
+  width: 100%;
+  position: relative;
+  min-height: 0; /* 允许flex子项缩小 */
+}
+
+/* 照片显示区域 */
+.photo-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 90%;
+  max-height: 70vh;
+  position: relative;
+}
+
+.main-photo {
+  max-width: 100%;
+  max-height: 50vh; /* 进一步减少高度以适应一屏显示 */
+  object-fit: contain;
+  border-radius: 0;  /* 移除圆角 */
+  box-shadow: none;  /* 移除阴影 */
+  background: transparent;  /* 移除背景色 */
+  backdrop-filter: none;  /* 移除背景滤镜 */
+  border: none;  /* 移除边框 */
+}
+
+.photo-info {
+  display: none;  /* 完全隐藏照片信息区域 */
+  text-align: center;
+  margin-top: 1rem;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  max-width: 80%;
+}
+
+.photo-info h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.photo-info p {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.photo-counter {
+  font-size: 0.9rem;
+  color: rgba(0, 255, 255, 0.8);
+  margin-top: 0.5rem;
+}
+
+.no-photos-message {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.no-photos-message .empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.no-photos-message h2 {
+  margin-bottom: 1rem;
+  color: #00ffff;
+}
+
+/* 底部相册导航区域 */
+.album-navigation-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* 适中的间距 */
+  background: rgba(0, 0, 0, 0.05); /* 非常透明的背景 */
+  backdrop-filter: blur(3px); /* 轻微的模糊效果 */
+  padding: 0.5rem 1rem;
+  border-top: 1px solid rgba(0, 255, 255, 0.05); /* 非常淡的边框 */
+  z-index: 100;
+}
+
+.nav-btn-small {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.2s ease; /* 更快的过渡 */
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.nav-btn-small:hover {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.album-list-container-small {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.album-list-small {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* 允许水平滚动 */
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* 确保列表有足够的宽度 */
+  width: max-content;
+  height: 60px; /* 减少高度，减少对照片的遮盖 */
+  /* 快速滚动动画 */
+  scroll-behavior: smooth;
+  /* 添加硬件加速 */
+  will-change: scroll-position;
+  /* 自定义快速滚动动画 */
+  transition: scroll-left 0.1s ease-out;
+}
+
+
+.album-list-small::-webkit-scrollbar {
+  display: none;
+}
+
+.album-item-small {
+  flex: 0 0 70px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: pointer;
+  transition: all 0.2s ease; /* 更快的过渡 */
+  backdrop-filter: blur(10px);
+  text-align: center;
+  /* 添加缩放效果 */
+  transform: scale(0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 确保背景可见 */
+  background-color: rgba(51, 51, 51, 0.7);
+  /* 添加硬件加速 */
+  will-change: transform;
+}
+
+.album-item-small:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 255, 255, 0.4);
+  transform: scale(0.95);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.album-item-small.selected {
+  background: rgba(0, 255, 255, 0.15);
+  border-color: rgba(0, 255, 255, 0.6);
+  transform: scale(1.05);
+  box-shadow: 
+    0 4px 15px rgba(0, 255, 255, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.album-thumbnail-small {
+  width: 50px;
+  height: 35px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.2rem;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  /* 确保背景可见 */
+  background-color: #333;
+}
+
+.thumbnail-img-small {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  /* 确保即使图片加载失败也有背景 */
+  background-color: #333;
+}
+
+.album-info-small {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.album-name-small {
+  margin: 0 0 0.125rem 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  max-width: 100%;
+}
+
+.album-count-small {
+  margin: 0;
+  font-size: 0.6rem;
+  color: #00ffff;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.page-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-text {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ffffff, #00ffff, #ffffff);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+.title-subtitle {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 2px;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 顶部统计窗口样式 */
+.top-stats-window {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.25rem 0.75rem;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top-stats-window:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: rgba(0, 255, 255, 0.4);
+  transform: translateX(-50%) scale(1.02);
+  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.2);
+}
+
+.stats-content {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.0625rem;
+}
+
+.stats-number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.stats-label {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+  line-height: 1;
+}
+
+/* 错误、加载和空状态 */
+.error-state,
+.loading-state,
+.empty-state {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.error-message,
+.loading-message,
+.empty-message {
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  animation: slideIn 0.5s ease-out;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 100%;
+}
+
+.loading-text {
+  color: #00ffff;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.simple-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.loading-spinner {
+  font-size: 2rem;
+  animation: rotate 2s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-message h2,
+.empty-message h2 {
+  margin-bottom: 1rem;
+  color: #00ffff;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  background: linear-gradient(45deg, #ffffff, #00ffff, #ffffff);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.error-message p,
+.empty-message p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.empty-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.retry-button,
+.create-button,
+.create-album-btn {
+  display: inline-block;
+  padding: 1.2rem 2.5rem;
+  margin-top: 1.5rem;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.15), rgba(0, 255, 255, 0.25));
+  border: 2px solid rgba(0, 255, 255, 0.6);
+  border-radius: 12px;
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+}
+
+.retry-button:hover,
+.create-button:hover,
+.create-album-btn:hover {
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0.25), rgba(0, 255, 255, 0.35));
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+  transform: translateY(-3px) scale(1.05);
+  border-color: rgba(0, 255, 255, 0.8);
+}
+
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .home-stats-header {
+    gap: 1.5rem;
+    padding: 0.4rem 1rem;
+    min-width: 180px;
+    max-width: 250px;
+  }
+  
+  .home-stats-header .stat-number {
+    font-size: 0.9rem;
+  }
+  
+  .home-stats-header .stat-label {
+    font-size: 0.7rem;
+  }
+  
+  .current-album-name {
+    font-size: 1.4rem;
+  }
+  
+  .current-album-desc {
+    font-size: 0.8rem;
+  }
+  
+  .album-navigation-bottom {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .nav-btn-small {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .album-item-small {
+    flex: 0 0 70px;
+  }
+  
+  .album-thumbnail-small {
+    width: 50px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-stats-header {
+    gap: 1rem;
+    padding: 0.3rem 0.8rem;
+    min-width: 150px;
+    max-width: 200px;
+  }
+  
+  .home-stats-header .stat-number {
+    font-size: 0.8rem;
+  }
+  
+  .home-stats-header .stat-label {
+    font-size: 0.65rem;
+  }
+  .current-album-name {
+    font-size: 1.2rem;
+  }
+  
+  .current-album-desc {
+    font-size: 0.75rem;
+  }
+  
+  .album-item-small {
+    flex: 0 0 60px;
+  }
+  
+  .album-thumbnail-small {
+    width: 45px;
+    height: 30px;
+  }
+  
+  .album-name-small {
+    font-size: 0.65rem;
+  }
+  
+  .album-count-small {
+    font-size: 0.55rem;
+  }
+}

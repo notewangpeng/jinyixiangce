@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成长相册 - 私有图片展示网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 星空背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(0, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 255, 255, 0.6), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 20s ease-in-out infinite alternate;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ffffff, #00ffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        /* 主要内容 */
+        .main-content {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #00ffff, #ffffff);
+            background-size: 200% 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        /* 状态卡片 */
+        .status-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 2rem 0;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-card:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .status-card:hover::before {
+            left: 100%;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-online { background: #00ff00; box-shadow: 0 0 10px #00ff00; }
+        .status-offline { background: #ff6464; box-shadow: 0 0 10px #ff6464; }
+
+        /* 操作按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            border-radius: 8px;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 255, 255, 0.2));
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.3));
+        }
+
+        /* API 测试区域 */
+        .api-test {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .api-response {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .status-cards { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; align-items: center; }
+            .navbar { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">成长相册</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link">首页</a>
+            <a href="#" class="nav-link">管理</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="hero-title">私有图片展示网站</h1>
+            <p class="hero-subtitle">记录每一个珍贵瞬间</p>
+
+            <div class="status-cards">
+                <div class="status-card">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">
+                        <span id="backend-status" class="status-indicator status-offline"></span>
+                        后端 API 服务
+                    </h3>
+                    <p class="card-description">
+                        Node.js + Express 后端服务<br>
+                        端口: 3001<br>
+                        状态: <span id="backend-text">检测中...</span>
+                    </p>
+                </div>
+
+                <div class="status-card">
+                    <div class="card-icon">🎨</div>
+                    <h3 class="card-title">
+                        <span class="status-indicator status-offline"></span>
+                        前端界面
+                    </h3>
+                    <p class="card-description">
+                        React + Vite 科幻风格界面<br>
+                        端口: 3000<br>
+                        状态: 需要 Node.js 18+
+                    </p>
+                </div>
+
+                <div class="status-card">
+                    <div class="card-icon">💾</div>
+                    <h3 class="card-title">
+                        <span id="db-status" class="status-indicator status-offline"></span>
+                        数据库
+                    </h3>
+                    <p class="card-description">
+                        SQLite 数据库<br>
+                        图片存储: 磁盘目录<br>
+                        状态: <span id="db-text">检测中...</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="testAPI()">测试 API</button>
+                <a href="http://localhost:3001/health" target="_blank" class="btn">健康检查</a>
+                <a href="http://localhost:3001/api/groups" target="_blank" class="btn">查看相册</a>
+                <button class="btn" onclick="startDocker()">启动 Docker</button>
+            </div>
+
+            <div class="api-test">
+                <h3 style="color: #00ffff; margin-bottom: 1rem;">API 测试结果</h3>
+                <div id="api-response" class="api-response">点击"测试 API"按钮开始测试...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 检测后端状态
+        async function checkBackendStatus() {
+            try {
+                const response = await fetch('http://localhost:3001/health');
+                const data = await response.json();
+                
+                document.getElementById('backend-status').className = 'status-indicator status-online';
+                document.getElementById('backend-text').textContent = '运行正常';
+                
+                document.getElementById('db-status').className = 'status-indicator status-online';
+                document.getElementById('db-text').textContent = '连接正常';
+                
+                return true;
+            } catch (error) {
+                document.getElementById('backend-text').textContent = '未运行';
+                document.getElementById('db-text').textContent = '未连接';
+                return false;
+            }
+        }
+
+        // 测试 API
+        async function testAPI() {
+            const responseDiv = document.getElementById('api-response');
+            responseDiv.textContent = '正在测试 API...';
+
+            try {
+                // 测试健康检查
+                const healthResponse = await fetch('http://localhost:3001/health');
+                const healthData = await healthResponse.json();
+
+                // 测试获取相册列表
+                const groupsResponse = await fetch('http://localhost:3001/api/groups');
+                const groupsData = await groupsResponse.json();
+
+                const result = {
+                    timestamp: new Date().toLocaleString('zh-CN'),
+                    health_check: {
+                        status: healthResponse.status,
+                        data: healthData
+                    },
+                    groups_api: {
+                        status: groupsResponse.status,
+                        data: groupsData
+                    }
+                };
+
+                responseDiv.textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                responseDiv.textContent = `API 测试失败:\n${error.message}\n\n请确保后端服务正在运行 (npm start 在 backend 目录)`;
+            }
+        }
+
+        // 启动 Docker 说明
+        function startDocker() {
+            const instructions = `启动 Docker 步骤:
+
+1. 启动 Docker Desktop
+2. 在项目根目录运行: docker-compose up -d
+3. 访问 http://localhost 查看完整网站
+
+如果遇到问题:
+- 确保 Docker Desktop 正在运行
+- 检查端口 80, 3000, 3001 是否被占用
+- 运行: docker-compose logs 查看日志`;
+
+            document.getElementById('api-response').textContent = instructions;
+        }
+
+        // 页面加载时检测状态
+        window.onload = function() {
+            checkBackendStatus();
+            
+            // 定期检测状态
+            setInterval(checkBackendStatus, 5000);
+        };
+    </script>
+</body>
+</html>

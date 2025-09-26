@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # 后端 API 服务
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: photo_gallery_backend
+    ports:
+      - "3001:3001"
+    volumes:
+      # 映射数据目录到本地
+      - ./data/database:/data/database
+      - ./data/images:/data/images
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - ADMIN_PASSWORD=admin123  # 管理密码，请修改为您的密码
+    restart: unless-stopped
+    networks:
+      - photo_gallery_network
+
+  # 前端服务
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: photo_gallery_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - photo_gallery_network
+
+networks:
+  photo_gallery_network:
+    driver: bridge
